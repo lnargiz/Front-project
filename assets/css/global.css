@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
 
 /* CSS Variables */
 
@@ -55,7 +56,90 @@ button {
     border-radius: 4px;
 }
 
-
 .btn:hover {
     background-color: var(--secondary-color);
+}
+
+/* Header */
+
+header {
+    background-color: var(--white-color);
+}
+
+/* Header Top */
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+/* Header Social */
+
+.header-social {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.header-social a {
+    color: var(--gray-color);
+    font-size: 16px;
+}
+
+.header-social a:hover {
+    color: var(--primary-color);
+}
+
+/* Header Logo */
+
+.header-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-logo img {
+    width: 113px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Header Actions */
+
+.header-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 25px;
+    flex: 1;
+}
+
+.header-actions button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gray-color);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.header-actions button:hover {
+    color: var(--primary-color);
+}
+
+.header-actions i {
+    font-size: 17px;
+}
+
+.header-actions sup {
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 700;
+    position: relative;
+    top: -6px;
 }
