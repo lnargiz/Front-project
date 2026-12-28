@@ -46,13 +46,13 @@ header.innerHTML = `
 
             <div class="header-actions">
 
-                <button type="button" id="wishlist-btn">
+                <button type="button" id="wishlist-btn" aria-label="Wishlist">
                     <i class="fa-regular fa-heart"></i>
                     <span>Wishlist</span>
                     <sup id="wishlist-count">0</sup>
                 </button>
 
-                <button type="button" id="cart-btn">
+                <button type="button" id="cart-btn" aria-label="Cart">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span>Cart</span>
                     <sup id="cart-count">0</sup>
@@ -66,7 +66,17 @@ header.innerHTML = `
 
         <div class="header-bottom">
 
-            <nav class="navbar">
+            <button type="button" class="menu-btn" id="menu-btn"
+                    aria-label="Toggle menu"
+                    aria-expanded="false"
+                    aria-controls="navbar">
+
+                <i class="fa-solid fa-bars"></i>
+                <span>Menu</span>
+
+            </button>
+
+            <nav class="navbar" id="navbar">
 
                 <ul class="nav-list">
 
@@ -162,19 +172,40 @@ setActiveLink();
 
 window.addEventListener("hashchange", setActiveLink);
 
-// Search
+// Search Elements
 
 const searchBtn = document.querySelector("#search-btn");
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
 const headerSearch = document.querySelector(".header-search");
 
+// Mobile Menu Elements
+
+const menuBtn = document.querySelector("#menu-btn");
+const menuIcon = document.querySelector("#menu-btn i");
+const navbar = document.querySelector("#navbar");
+
+// Close Search
+
 function closeSearch() {
     searchForm.classList.remove("open");
     searchBtn.setAttribute("aria-expanded", "false");
 }
 
+// Close Mobile Menu
+
+function closeMenu() {
+    navbar.classList.remove("open");
+    menuIcon.classList.remove("fa-xmark");
+    menuIcon.classList.add("fa-bars");
+    menuBtn.setAttribute("aria-expanded", "false");
+}
+
+// Search Toggle
+
 searchBtn.addEventListener("click", function () {
+
+    closeMenu();
 
     searchForm.classList.toggle("open");
 
@@ -187,7 +218,39 @@ searchBtn.addEventListener("click", function () {
 
 });
 
-// Close search when clicking outside
+// Mobile Menu Toggle
+
+menuBtn.addEventListener("click", function () {
+
+    closeSearch();
+
+    if (navbar.classList.contains("open")) {
+
+        closeMenu();
+
+    } else {
+
+        navbar.classList.add("open");
+        menuIcon.classList.remove("fa-bars");
+        menuIcon.classList.add("fa-xmark");
+        menuBtn.setAttribute("aria-expanded", "true");
+
+    }
+
+});
+
+// Close Menu When Clicking Navigation Links
+
+navLinks.forEach(function (link) {
+
+    link.addEventListener("click", function () {
+        closeMenu();
+        closeSearch();
+    });
+
+});
+
+// Close Search And Menu When Clicking Outside
 
 document.addEventListener("click", function (event) {
 
@@ -195,15 +258,38 @@ document.addEventListener("click", function (event) {
         closeSearch();
     }
 
+    if (!navbar.contains(event.target) && !menuBtn.contains(event.target)) {
+        closeMenu();
+    }
+
 });
 
-// Close search with Escape
+// Close Search And Menu With Escape
 
 document.addEventListener("keydown", function (event) {
 
-    if (event.key === "Escape" && searchForm.classList.contains("open")) {
-        closeSearch();
-        searchBtn.focus();
+    if (event.key === "Escape") {
+
+        if (searchForm.classList.contains("open")) {
+            closeSearch();
+            searchBtn.focus();
+        }
+
+        if (navbar.classList.contains("open")) {
+            closeMenu();
+            menuBtn.focus();
+        }
+
+    }
+
+});
+
+// Close Mobile Menu On Desktop
+
+window.addEventListener("resize", function () {
+
+    if (window.innerWidth >= 768) {
+        closeMenu();
     }
 
 });
