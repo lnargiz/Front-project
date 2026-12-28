@@ -64,6 +64,8 @@ button {
 
 header {
     background-color: var(--white-color);
+    position: relative;
+    z-index: 100;
 }
 
 /* Header Top */
@@ -142,4 +144,110 @@ header {
     font-weight: 700;
     position: relative;
     top: -6px;
+}
+
+/* Header Bottom */
+
+.header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80px;
+    position: relative;
+}
+
+/* Navigation */
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.nav-link {
+    display: block;
+    padding: 25px 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 30px;
+    color: var(--gray-color);
+    text-transform: uppercase;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+/* Header Search */
+
+.header-search {
+    display: flex;
+    align-items: center;
+}
+
+#search-btn {
+    font-size: 18px;
+    color: var(--gray-color);
+    padding: 10px;
+}
+
+#search-btn:hover {
+    color: var(--primary-color);
+}
+
+/* Search Form */
+
+.search-form {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 350px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: var(--white-color);
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.search-form.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.search-form button {
+    background-color: var(--text-color);
+    color: var(--white-color);
+    padding: 10px 15px;
+    border: 1px solid var(--text-color);
+    font-size: 14px;
+}
+
+.search-form button:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
 }
