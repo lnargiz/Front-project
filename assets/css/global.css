@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap');
+
+/* CSS Variables */
+
+:root {
+    --primary-color: #e11515;
+    --secondary-color: #85ab31;
+    --text-color: #4d4d4d;
+    --gray-color: #7d7d7d;
+    --background-color: #edf1f4;
+    --light-gray-color: #e5e9ed;
+    --footer-color: #252525;
+    --white-color: #ffffff;
+    --border-color: #bababa;
+
+    --main-font: 'Lora', serif;
+}
+
+/* Body */
+
+body {
+    font-family: var(--main-font);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+/* Container */
+
+.container {
+    width: 90%;
+    max-width: 1170px;
+    margin: 0 auto;
+}
+
+/* Transitions */
+
+a,
+button {
+    transition: all 0.3s ease;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background-color: var(--text-color);
+    color: var(--white-color);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px;
+}
+
+
+.btn:hover {
+    background-color: var(--secondary-color);
+}
