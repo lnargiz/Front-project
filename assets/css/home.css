@@ -159,12 +159,135 @@
 
 }
 
+/* Promotional Banners */
+
+.banner-section {
+    padding-top: 120px;
+}
+
+.banner-wrapper {
+    display: flex;
+    gap: 30px;
+}
+
+.banner {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.banner img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease;
+}
+
+.banner:hover img {
+    transform: scale(1.08);
+}
+
+/* Banner Content */
+
+.banner-content {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.banner-content h3 {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.banner-content h2 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+/* First Banner */
+
+.banner-right {
+    right: 7%;
+    color: var(--white-color);
+}
+
+.banner-btn {
+    display: inline-block;
+    padding: 7px 25px;
+    border: 2px solid var(--white-color);
+    border-radius: 5px;
+    color: var(--white-color);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.banner-btn:hover {
+    background-color: var(--white-color);
+    color: var(--text-color);
+}
+
+/* Second Banner */
+
+.banner-left {
+    left: 8%;
+    color: var(--text-color);
+}
+
+.banner-left h2 {
+    font-size: 34px;
+}
+
+.banner-left span {
+    color: var(--primary-color);
+}
+
+.banner-link {
+    display: inline-block;
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px dashed var(--primary-color);
+}
+
+.banner-link:hover {
+    color: var(--text-color);
+    border-color: var(--text-color);
+}
+
 /* Large Desktop */
 
 @media (min-width: 1601px) {
 
     .hero-slider {
         min-height: 874px;
+    }
+
+}
+
+/* Small Desktop */
+
+@media (max-width: 1199px) {
+
+    .banner-content h3 {
+        font-size: 24px;
+    }
+
+    .banner-content h2 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .banner-left h2 {
+        font-size: 27px;
     }
 
 }
@@ -188,6 +311,33 @@
     .hero-description {
         font-size: 18px;
         line-height: 28px;
+    }
+
+    .banner-section {
+        padding-top: 80px;
+    }
+
+    .banner-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .banner {
+        width: 100%;
+        max-width: 570px;
+    }
+
+    .banner-content h3 {
+        font-size: 30px;
+    }
+
+    .banner-content h2 {
+        font-size: 38px;
+        margin-bottom: 20px;
+    }
+
+    .banner-left h2 {
+        font-size: 34px;
     }
 
 }
@@ -229,6 +379,27 @@
         bottom: 25px;
     }
 
+    .banner-section {
+        padding-top: 60px;
+    }
+
+    .banner-wrapper {
+        gap: 20px;
+    }
+
+    .banner-content h3 {
+        font-size: 24px;
+    }
+
+    .banner-content h2 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .banner-left h2 {
+        font-size: 27px;
+    }
+
 }
 
 /* Small Mobile */
@@ -263,6 +434,32 @@
         font-size: 12px;
     }
 
+    .banner-section {
+        padding-top: 45px;
+    }
+
+    .banner-content h3 {
+        font-size: 17px;
+    }
+
+    .banner-content h2 {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .banner-left h2 {
+        font-size: 19px;
+    }
+
+    .banner-btn {
+        padding: 5px 14px;
+        font-size: 11px;
+    }
+
+    .banner-link {
+        font-size: 11px;
+    }
+
 }
 
 /* Reduced Motion */
@@ -275,6 +472,14 @@
 
     .hero-slide {
         transition: none;
+    }
+
+    .banner img {
+        transition: none;
+    }
+
+    .banner:hover img {
+        transform: none;
     }
 
 }
