@@ -1,0 +1,280 @@
+/* Hero Slider */
+
+.hero-slider {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 710px;
+    padding: 120px 20px;
+    overflow: hidden;
+    background-color: #272321;
+}
+
+/* Hero Background Images */
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.hero-slide:nth-child(1) {
+    background-image: url("../images/banners/hero-1.jpg");
+}
+
+.hero-slide:nth-child(2) {
+    background-image: url("../images/banners/hero-2.jpg");
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+/* Hero Content */
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 950px;
+    padding: 0 30px;
+    text-align: center;
+    color: var(--white-color);
+}
+
+/* Hero Discount */
+
+.hero-discount {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 3px;
+    animation: fadeInUp 0.8s ease both;
+}
+
+/* Hero Title */
+
+.hero-content h1 {
+    font-size: 100px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 14px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+/* Hero Description */
+
+.hero-description {
+    font-size: 20px;
+    line-height: 32px;
+    margin-bottom: 31px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+/* Hero Button */
+
+.hero-btn {
+    display: inline-block;
+    padding: 10px 35px;
+    border: 2px solid var(--white-color);
+    border-radius: 10px;
+    color: var(--white-color);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.hero-btn:hover {
+    background-color: var(--white-color);
+    color: var(--text-color);
+}
+
+/* Slider Dots */
+
+.slider-dots {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+.slider-dot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--white-color);
+    border-radius: 50%;
+}
+
+.slider-dot::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--white-color);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.slider-dot.active::before {
+    opacity: 1;
+}
+
+.slider-dot:hover::before {
+    opacity: 0.7;
+}
+
+.slider-dot.active:hover::before {
+    opacity: 1;
+}
+
+/* Hero Animation */
+
+@keyframes fadeInUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Large Desktop */
+
+@media (min-width: 1601px) {
+
+    .hero-slider {
+        min-height: 874px;
+    }
+
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .hero-slider {
+        min-height: 600px;
+    }
+
+    .hero-discount {
+        font-size: 44px;
+    }
+
+    .hero-content h1 {
+        font-size: 75px;
+    }
+
+    .hero-description {
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .hero-slider {
+        min-height: 500px;
+        padding: 90px 20px;
+    }
+
+    .hero-content {
+        padding: 0 10px;
+    }
+
+    .hero-discount {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 52px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        line-height: 26px;
+        margin-bottom: 25px;
+    }
+
+    .hero-btn {
+        font-size: 13px;
+        padding: 8px 25px;
+    }
+
+    .slider-dots {
+        bottom: 25px;
+    }
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 479px) {
+
+    .hero-slider {
+        min-height: 450px;
+        padding: 80px 15px;
+    }
+
+    .hero-content {
+        padding: 0;
+    }
+
+    .hero-discount {
+        font-size: 26px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    .hero-btn {
+        padding: 7px 22px;
+        font-size: 12px;
+    }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-content > * {
+        animation: none;
+    }
+
+    .hero-slide {
+        transition: none;
+    }
+
+}
