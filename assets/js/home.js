@@ -34,3 +34,11 @@ sliderDots.forEach(function (dot, index) {
     });
 
 });
+
+// Featured Products
+
+const featuredProductsGrid = document.querySelector("#featured-products-grid");
+
+const featuredProducts = getFeaturedProducts();
+
+renderProducts(featuredProducts, featuredProductsGrid);

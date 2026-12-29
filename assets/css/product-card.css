@@ -1,0 +1,271 @@
+/* Section Title */
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-color);
+    padding: 15px 0;
+    margin-bottom: 60px;
+    background-image: url("../images/backgrounds/section-title-bg.png");
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Featured Products */
+
+.featured-products {
+    padding: 120px 0;
+}
+
+/* Product Grid */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 30px;
+    row-gap: 60px;
+}
+
+/* Product Card */
+
+.product-card {
+    min-width: 0;
+}
+
+/* Product Image */
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: #e5e8ed;
+}
+
+.product-image a {
+    display: block;
+}
+
+.product-image img {
+    width: 100%;
+    aspect-ratio: 370 / 440;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.product-image a:hover img {
+    transform: scale(1.07);
+}
+
+/* Wishlist Button */
+
+.product-wishlist {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--text-color);
+    color: var(--white-color);
+    border-radius: 50%;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.product-wishlist:hover {
+    background-color: var(--primary-color);
+}
+
+.product-wishlist.active {
+    background-color: var(--primary-color);
+}
+
+/* New Label */
+
+.product-new {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: #607f1c;
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 1px dashed currentColor;
+    pointer-events: none;
+}
+
+/* Product Information */
+
+.product-info {
+    padding-top: 20px;
+}
+
+/* Product Title */
+
+.product-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-color);
+    margin-bottom: 3px;
+}
+
+.product-title a:hover {
+    color: var(--primary-color);
+}
+
+/* Product Category */
+
+.product-category {
+    font-size: 14px;
+    color: var(--gray-color);
+    margin-bottom: 3px;
+}
+
+/* Product Price */
+
+.product-price {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+/* Add To Cart Button */
+
+.add-to-cart-btn {
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .featured-products {
+        padding: 80px 0;
+    }
+
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 45px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 25px;
+        row-gap: 45px;
+    }
+
+    .product-title {
+        font-size: 19px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .featured-products {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 35px;
+    }
+
+    .product-grid {
+        column-gap: 20px;
+        row-gap: 35px;
+    }
+
+    .product-wishlist {
+        top: 15px;
+        left: 15px;
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .product-new {
+        top: 20px;
+        right: 15px;
+        font-size: 13px;
+    }
+
+    .product-title {
+        font-size: 17px;
+    }
+
+    .product-price {
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    .add-to-cart-btn {
+        padding: 9px 18px;
+        font-size: 12px;
+    }
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 575px) {
+
+    .featured-products {
+        padding: 45px 0;
+    }
+
+    .section-title {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        row-gap: 40px;
+        max-width: 370px;
+        margin: 0 auto;
+    }
+
+    .product-info {
+        padding-top: 15px;
+    }
+
+    .product-title {
+        font-size: 19px;
+    }
+
+    .product-wishlist {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .product-image img {
+        transition: none;
+    }
+
+    .product-image a:hover img {
+        transform: none;
+    }
+
+}
