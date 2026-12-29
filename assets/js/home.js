@@ -1,39 +1,53 @@
-// Hero Slider
+// Reusable Slider Function
 
-const heroSlides = document.querySelectorAll(".hero-slide");
+function setupSlider(slideSelector, dotSelector) {
 
-const sliderDots = document.querySelectorAll(".slider-dot");
+    const slides = document.querySelectorAll(slideSelector);
 
-// Show Selected Slide
+    const dots = document.querySelectorAll(dotSelector);
 
-function showSlide(index) {
+    // Show Selected Slide
 
-    heroSlides.forEach(function (slide) {
-        slide.classList.remove("active");
+    function showSlide(index) {
+
+        slides.forEach(function (slide) {
+
+            slide.classList.remove("active");
+
+        });
+
+        dots.forEach(function (dot) {
+
+            dot.classList.remove("active");
+            dot.setAttribute("aria-pressed", "false");
+
+        });
+
+        slides[index].classList.add("active");
+
+        dots[index].classList.add("active");
+
+        dots[index].setAttribute("aria-pressed", "true");
+
+    }
+
+    // Slider Dot Events
+
+    dots.forEach(function (dot, index) {
+
+        dot.addEventListener("click", function () {
+
+            showSlide(index);
+
+        });
+
     });
-
-    sliderDots.forEach(function (dot) {
-        dot.classList.remove("active");
-        dot.setAttribute("aria-pressed", "false");
-    });
-
-    heroSlides[index].classList.add("active");
-
-    sliderDots[index].classList.add("active");
-
-    sliderDots[index].setAttribute("aria-pressed", "true");
 
 }
 
-// Slider Dot Events
+// Hero Slider
 
-sliderDots.forEach(function (dot, index) {
-
-    dot.addEventListener("click", function () {
-        showSlide(index);
-    });
-
-});
+setupSlider(".hero-slide", ".slider-dot");
 
 // Featured Products
 
@@ -42,3 +56,7 @@ const featuredProductsGrid = document.querySelector("#featured-products-grid");
 const featuredProducts = getFeaturedProducts();
 
 renderProducts(featuredProducts, featuredProductsGrid);
+
+// Customer Reviews Slider
+
+setupSlider(".review-item", ".review-dot");
