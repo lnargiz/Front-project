@@ -60,3 +60,95 @@ renderProducts(featuredProducts, featuredProductsGrid);
 // Customer Reviews Slider
 
 setupSlider(".review-item", ".review-dot");
+
+// Newsletter Elements
+
+const newsletterForm = document.querySelector("#newsletter-form");
+
+const newsletterEmail = document.querySelector("#newsletter-email");
+
+const newsletterMessage = document.querySelector("#newsletter-message");
+
+// Show Newsletter Error
+
+function showNewsletterError(message) {
+
+    newsletterMessage.textContent = message;
+
+    newsletterMessage.classList.remove("success");
+    newsletterMessage.classList.add("error");
+
+    newsletterEmail.classList.add("error");
+
+    newsletterEmail.setAttribute("aria-invalid", "true");
+
+    newsletterEmail.focus();
+
+}
+
+// Clear Newsletter Message
+
+function clearNewsletterMessage() {
+
+    newsletterMessage.textContent = "";
+
+    newsletterMessage.classList.remove("error", "success");
+
+    newsletterEmail.classList.remove("error");
+
+    newsletterEmail.removeAttribute("aria-invalid");
+
+}
+
+// Newsletter Form Validation
+
+newsletterForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const email = newsletterEmail.value.trim();
+
+    clearNewsletterMessage();
+
+    if (email === "") {
+
+        showNewsletterError("Please enter your email address.");
+
+        return;
+
+    }
+
+    if (!newsletterEmail.checkValidity()) {
+
+        showNewsletterError("Please enter a valid email address.");
+
+        return;
+
+    }
+
+    const domain = email.split("@")[1];
+
+    if (!domain.includes(".") || domain.endsWith(".")) {
+
+        showNewsletterError("Please enter a valid email address.");
+
+        return;
+
+    }
+
+    newsletterMessage.textContent =
+        "Email validated successfully. This is a demo form.";
+
+    newsletterMessage.classList.add("success");
+
+    newsletterForm.reset();
+
+});
+
+// Clear Message When Typing
+
+newsletterEmail.addEventListener("input", function () {
+
+    clearNewsletterMessage();
+
+});
