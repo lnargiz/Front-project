@@ -1,0 +1,74 @@
+/* Page Banner */
+
+.page-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 340px;
+    background-image: url("../images/backgrounds/page-banner.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: #302824;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--white-color);
+}
+
+/* Large Desktop */
+
+@media (min-width: 1601px) {
+
+    .page-banner {
+        min-height: 500px;
+    }
+
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .page-banner {
+        min-height: 280px;
+    }
+
+    .page-banner h1 {
+        font-size: 34px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .page-banner {
+        min-height: 220px;
+    }
+
+    .page-banner h1 {
+        font-size: 28px;
+    }
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 479px) {
+
+    .page-banner {
+        min-height: 150px;
+    }
+
+    .page-banner h1 {
+        font-size: 24px;
+    }
+
+}
