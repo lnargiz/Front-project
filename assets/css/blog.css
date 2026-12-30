@@ -1,0 +1,245 @@
+/* Christmas Blog Section */
+
+.blog-section {
+    padding: 120px 0;
+    background-color: var(--light-gray-color);
+}
+
+/* Blog Grid */
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* Blog Card */
+
+.blog-card {
+    min-width: 0;
+}
+
+/* Blog Image */
+
+.blog-image {
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.blog-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 370 / 240;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.blog-image:hover img {
+    transform: scale(1.08);
+}
+
+/* Blog Content */
+
+.blog-content {
+    padding-top: 22px;
+}
+
+/* Blog Date */
+
+.blog-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.blog-date time {
+    font-weight: 400;
+    color: var(--gray-color);
+}
+
+/* Blog Title */
+
+.blog-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+/* Blog Description */
+
+.blog-description {
+    font-size: 15px;
+    line-height: 25px;
+    color: var(--gray-color);
+    margin-bottom: 15px;
+}
+
+/* Blog Details */
+
+.blog-details summary {
+    display: inline-block;
+    list-style: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: #5e7d1c;
+    border-bottom: 1px dashed currentColor;
+    transition: color 0.3s ease;
+}
+
+.blog-details summary:hover {
+    color: var(--primary-color);
+}
+
+/* Hide Default Summary Icon */
+
+.blog-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Additional Blog Text */
+
+.blog-details p {
+    margin-top: 15px;
+    font-size: 15px;
+    line-height: 25px;
+    color: var(--gray-color);
+}
+
+/* Read More And Read Less */
+
+.read-less {
+    display: none;
+}
+
+.blog-details[open] .read-more {
+    display: none;
+}
+
+.blog-details[open] .read-less {
+    display: inline;
+}
+
+/* Blog Animation */
+
+.blog-details[open] p {
+    animation: showBlogText 0.4s ease;
+}
+
+@keyframes showBlogText {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .blog-section {
+        padding: 80px 0;
+    }
+
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 25px;
+        row-gap: 45px;
+    }
+
+    .blog-title {
+        font-size: 20px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .blog-section {
+        padding: 60px 0;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+        gap: 40px;
+    }
+
+    .blog-content {
+        padding-top: 18px;
+    }
+
+    .blog-title {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .blog-description {
+        font-size: 14px;
+        line-height: 24px;
+    }
+
+    .blog-details p {
+        font-size: 14px;
+        line-height: 24px;
+    }
+
+}
+
+/* Small Mobile */
+
+@media (max-width: 479px) {
+
+    .blog-section {
+        padding: 45px 0;
+    }
+
+    .blog-grid {
+        gap: 35px;
+    }
+
+    .blog-title {
+        font-size: 18px;
+    }
+
+    .blog-date {
+        font-size: 12px;
+    }
+
+    .blog-details summary {
+        font-size: 14px;
+    }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .blog-image img {
+        transition: none;
+    }
+
+    .blog-image:hover img {
+        transform: none;
+    }
+
+    .blog-details[open] p {
+        animation: none;
+    }
+
+}
