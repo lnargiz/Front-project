@@ -4,13 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Christ Christmas Gift Shop">
+    <meta name="description" content="Explore Christmas product details">
 
-    <title>Home | Christ</title>
+    <title>Product Details | Christ</title>
 
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/reset.css">
     <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/page-banner.css">
+    <link rel="stylesheet" href="assets/css/product-card.css">
     <link rel="stylesheet" href="assets/css/product-detail.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
 
@@ -19,6 +21,7 @@
     <script defer src="assets/js/main.js"></script>
     <script defer src="assets/js/cart.js"></script>
     <script defer src="assets/js/wishlist.js"></script>
+    <script defer src="assets/js/product-card.js"></script>
     <script defer src="assets/js/product-detail.js"></script>
 </head>
 
@@ -29,6 +32,365 @@
     </header>
 
     <main>
+
+        <!-- Page Banner -->
+
+        <section class="page-banner">
+
+            <div class="container">
+                <h1>Product Details</h1>
+            </div>
+
+        </section>
+
+        <!-- Product Not Found -->
+
+        <section class="product-not-found" id="product-not-found" hidden>
+
+            <div class="container">
+
+                <h2>Product Not Found</h2>
+
+                <p>The product you are looking for does not exist.</p>
+
+                <a href="shop.html" class="btn">
+                    Back to Shop
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Product Details -->
+
+        <section class="product-detail-section"
+                 id="product-detail-section"
+                 hidden>
+
+            <div class="container">
+
+                <div class="detail-wrapper">
+
+                    <!-- Product Gallery -->
+
+                    <div class="product-gallery">
+
+                        <div class="product-thumbnails"
+                             id="product-thumbnails">
+
+                        </div>
+
+                        <button type="button"
+                                class="main-product-image"
+                                id="main-product-image"
+                                aria-label="Enlarge product image">
+
+                            <img id="detail-image" alt="">
+
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Product Information -->
+
+                    <div class="detail-info">
+
+                        <h2 id="detail-name"></h2>
+
+                        <div class="detail-rating" id="detail-rating">
+
+                        </div>
+
+                        <p class="detail-price" id="detail-price"></p>
+
+                        <p class="detail-description"
+                           id="detail-description">
+                        </p>
+
+                        <!-- Product Color -->
+
+                        <div class="detail-color">
+
+                            <p>
+                                Color:
+                                <strong id="detail-color-name"></strong>
+                            </p>
+
+                            <span class="color-circle"
+                                  id="color-circle">
+                            </span>
+
+                        </div>
+
+                        <!-- Quantity And Cart -->
+
+                        <div class="detail-purchase">
+
+                            <div class="quantity-control">
+
+                                <button type="button"
+                                        id="decrease-quantity"
+                                        aria-label="Decrease quantity">
+
+                                    <i class="fa-solid fa-minus"></i>
+
+                                </button>
+
+                                <span id="product-quantity"
+                                      aria-live="polite">
+                                    1
+                                </span>
+
+                                <button type="button"
+                                        id="increase-quantity"
+                                        aria-label="Increase quantity">
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                </button>
+
+                            </div>
+
+                            <button type="button"
+                                    class="btn add-to-cart-btn"
+                                    id="detail-cart-btn"
+                                    data-quantity="1">
+
+                                Add to Cart
+
+                            </button>
+
+                        </div>
+
+                        <!-- Product Actions -->
+
+                        <div class="detail-actions">
+
+                            <a id="email-product">
+
+                                <i class="fa-regular fa-envelope"></i>
+
+                                Email to a friend
+
+                            </a>
+
+                            <button type="button"
+                                    class="product-wishlist"
+                                    id="detail-wishlist-btn"
+                                    aria-pressed="false">
+
+                                <i class="fa-regular fa-heart"></i>
+
+                                Wishlist
+
+                            </button>
+
+                            <button type="button" id="print-product">
+
+                                <i class="fa-solid fa-print"></i>
+
+                                Print
+
+                            </button>
+
+                        </div>
+
+                        <!-- Social Share -->
+
+                        <div class="detail-share">
+
+                            <span>Share:</span>
+
+                            <a id="facebook-share"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Share on Facebook">
+
+                                <i class="fa-brands fa-facebook-f"></i>
+
+                            </a>
+
+                            <a id="twitter-share"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Share on Twitter">
+
+                                <i class="fa-brands fa-twitter"></i>
+
+                            </a>
+
+                            <a id="pinterest-share"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Share on Pinterest">
+
+                                <i class="fa-brands fa-pinterest-p"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Product Tabs -->
+
+                <div class="product-tabs">
+
+                    <div class="tab-buttons">
+
+                        <button type="button"
+                                class="tab-btn active"
+                                data-tab="more-info"
+                                aria-pressed="true">
+
+                            More Info
+
+                        </button>
+
+                        <button type="button"
+                                class="tab-btn"
+                                data-tab="data-sheet"
+                                aria-pressed="false">
+
+                            Data Sheet
+
+                        </button>
+
+                        <button type="button"
+                                class="tab-btn"
+                                data-tab="product-reviews"
+                                aria-pressed="false">
+
+                            Reviews
+
+                        </button>
+
+                    </div>
+
+                    <!-- More Info -->
+
+                    <div class="tab-content active" id="more-info">
+
+                        <p id="more-info-text"></p>
+
+                    </div>
+
+                    <!-- Data Sheet -->
+
+                    <div class="tab-content" id="data-sheet">
+
+                        <table class="product-table">
+
+                            <tbody>
+
+                                <tr>
+                                    <th scope="row">Product Name</th>
+                                    <td id="table-name"></td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Category</th>
+                                    <td id="table-category"></td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Material</th>
+                                    <td id="table-material"></td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Color</th>
+                                    <td id="table-color"></td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Price</th>
+                                    <td id="table-price"></td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Reviews -->
+
+                    <div class="tab-content" id="product-reviews">
+
+                        <div class="product-review">
+
+                            <img src="assets/images/customers/customer-1.jpg"
+                                 alt="Customer"
+                                 loading="lazy">
+
+                            <div>
+
+                                <h3>Betty Moore</h3>
+
+                                <div class="detail-rating"
+                                     id="review-rating">
+                                </div>
+
+                                <p>
+                                    A lovely addition to my Christmas
+                                    collection. Beautiful design and
+                                    wonderful quality.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Related Products -->
+
+        <section class="related-products"
+                 id="related-products"
+                 hidden>
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Related Products
+                </h2>
+
+                <div class="product-grid" id="related-products-grid">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Image Zoom -->
+
+        <dialog class="image-modal"
+                id="image-modal"
+                aria-label="Product image">
+
+            <button type="button"
+                    id="close-image"
+                    aria-label="Close image">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <img id="zoom-image" alt="">
+
+        </dialog>
 
     </main>
 
