@@ -5,7 +5,9 @@ function createProductCard(product) {
     let newLabel = "";
 
     if (product.isNew) {
+
         newLabel = '<span class="product-new">New</span>';
+
     }
 
     return `
@@ -65,6 +67,7 @@ function createProductCard(product) {
 
         </article>
     `;
+
 }
 
 // Render Products
@@ -80,5 +83,9 @@ function renderProducts(productList, container) {
     });
 
     container.innerHTML = cardsHTML;
+
+    // Update Wishlist Hearts
+
+    updateWishlistButtons();
 
 }
