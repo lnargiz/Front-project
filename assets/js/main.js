@@ -1,3 +1,5 @@
+// Header
+
 const header = document.querySelector("header");
 
 header.innerHTML = `
@@ -145,6 +147,7 @@ header.innerHTML = `
 const navLinks = document.querySelectorAll(".nav-link");
 
 function setActiveLink() {
+
     let currentPage = window.location.pathname.split("/").pop();
 
     if (currentPage === "") {
@@ -166,6 +169,7 @@ function setActiveLink() {
         }
 
     });
+
 }
 
 setActiveLink();
@@ -188,17 +192,21 @@ const navbar = document.querySelector("#navbar");
 // Close Search
 
 function closeSearch() {
+
     searchForm.classList.remove("open");
     searchBtn.setAttribute("aria-expanded", "false");
+
 }
 
 // Close Mobile Menu
 
 function closeMenu() {
+
     navbar.classList.remove("open");
     menuIcon.classList.remove("fa-xmark");
     menuIcon.classList.add("fa-bars");
     menuBtn.setAttribute("aria-expanded", "false");
+
 }
 
 // Search Toggle
@@ -210,10 +218,14 @@ searchBtn.addEventListener("click", function () {
     searchForm.classList.toggle("open");
 
     if (searchForm.classList.contains("open")) {
+
         searchBtn.setAttribute("aria-expanded", "true");
         searchInput.focus();
+
     } else {
+
         searchBtn.setAttribute("aria-expanded", "false");
+
     }
 
 });
@@ -244,8 +256,10 @@ menuBtn.addEventListener("click", function () {
 navLinks.forEach(function (link) {
 
     link.addEventListener("click", function () {
+
         closeMenu();
         closeSearch();
+
     });
 
 });
@@ -293,3 +307,162 @@ window.addEventListener("resize", function () {
     }
 
 });
+
+// Footer
+
+const footer = document.querySelector("footer");
+
+const currentYear = new Date().getFullYear();
+
+footer.innerHTML = `
+    <div class="container">
+
+        <!-- Footer Top -->
+
+        <div class="footer-top">
+
+            <!-- Footer About -->
+
+            <div class="footer-about">
+
+                <a href="index.html" class="footer-logo">
+
+                    <img src="assets/images/logo/footer-logo.png"
+                         alt="Christ Logo"
+                         width="113"
+                         height="60">
+
+                </a>
+
+                <p class="footer-description">
+                    Discover beautiful Christmas decorations,
+                    thoughtful gifts and festive accessories.
+                    Bring the Christmas spirit into your home
+                    and create unforgettable holiday memories.
+                </p>
+
+            </div>
+
+            <!-- Information -->
+
+            <div class="footer-information">
+
+                <h3 class="footer-title">Information</h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="shop.html">Shop</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#reviews">Customer Reviews</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#newsletter">Newsletter</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#blog">Christmas Blog</a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">Contact Us</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Categories -->
+
+            <div class="footer-categories">
+
+                <h3 class="footer-title">Categories</h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="shop.html?category=Candles">
+                            Candles
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="shop.html?category=Christmas%20Trees">
+                            Christmas Trees
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="shop.html?category=Decorations">
+                            Decorations
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="shop.html?category=Accessories">
+                            Accessories
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact Information -->
+
+            <div class="footer-contact">
+
+                <h3 class="footer-title">Contact Us</h3>
+
+                <address>
+
+                    <p>
+                        <strong>Address:</strong>
+                        House 09, Road 3, Dhaka
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:+9985478565">
+                            +99 854 785 65
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <a href="mailto:christ@email.com">
+                            christ@email.com
+                        </a>
+                    </p>
+
+                </address>
+
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; ${currentYear} Christ.
+                Designed by
+                <a href="https://hastech.company/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    HasTech
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+`;
